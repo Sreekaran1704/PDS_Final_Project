@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diabetic readmission risk explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>30-day readmission risk explorer</h1>
+      <p class="sub" id="summary">Loading model…</p>
+    </div>
+    <form id="lookup" autocomplete="off">
+      <input id="pid" type="text" inputmode="numeric" placeholder="Enter patient ID (patient_nbr)" aria-label="Patient ID">
+      <label class="toggle"><input id="use-llm" type="checkbox" checked> Use free LLM</label>
+      <button type="submit">Explain</button>
+    </form>
+  </header>
+
+  <p class="notice">
+    Research demo from a data-science course project. It uses the public, de-identified
+    <a href="https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008" target="_blank" rel="noopener">UCI Diabetes 130-US Hospitals</a>
+    dataset (1999–2008). The hospital rules are samples written for the project, and the explanations are not medical advice.
+    <span id="llm-budget"></span>
+  </p>
+
+  <main>
+    <section id="list-panel" aria-label="Patients">
+      <div class="filters">
+        <input id="search" type="search" placeholder="Filter by ID, age, diagnosis…" aria-label="Filter patients">
+        <div class="chips" role="group" aria-label="Risk tier">
+          <button class="chip active" data-tier="">All</button>
+          <button class="chip" data-tier="High">High</button>
+          <button class="chip" data-tier="Medium">Medium</button>
+          <button class="chip" data-tier="Low">Low</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="patients">
+          <thead>
+            <tr>
+              <th data-sort="patient_nbr">Patient ID</th>
+              <th data-sort="tier">Tier</th>
+              <th data-sort="probability" class="num">Risk</th>
+              <th data-sort="age">Age</th>
+              <th data-sort="diag">Primary diagnosis</th>
+              <th data-sort="los" class="num">Stay (days)</th>
+              <th data-sort="inpatient" class="num">Prior admissions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <button id="prev">‹ Prev</button>
+        <span id="page-info"></span>
+        <button id="next">Next ›</button>
+      </div>
+    </section>
+
+    <section id="detail" aria-live="polite">
+      <div class="empty">
+        <p>Pick a patient from the list or enter a patient ID.</p>
+        <p class="muted">The list shows the held-out test set: patients the model never saw in training.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Runtime dependencies for the web app only (torch is installed separately as the CPU-only build).
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+lightgbm==4.6.0
+holidays==0.110
+requests==2.34.2
+sentence-transformers==6.3.0
+faiss-cpu==1.16.1

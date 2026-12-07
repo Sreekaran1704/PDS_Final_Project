@@ -1,0 +1,88 @@
+{
+  "cohort": [
+    {
+      "step": "All encounters",
+      "encounters": 101766,
+      "patients": 71518,
+      "readmitted_<30_rate": 0.11159915885462728
+    },
+    {
+      "step": "Excluding death / hospice discharges",
+      "encounters": 99343,
+      "patients": 69990,
+      "readmitted_<30_rate": 0.11388824577474005
+    },
+    {
+      "step": "First encounter per patient",
+      "encounters": 69990,
+      "patients": 69990,
+      "readmitted_<30_rate": 0.08979854264894985
+    }
+  ],
+  "test_results": [
+    {
+      "model": "Logistic regression",
+      "roc_auc": 0.6429977527306936,
+      "pr_auc": 0.1516607141654305,
+      "brier": 0.23096803764956225,
+      "threshold": 0.4300476524436434,
+      "flagged_share": 0.5624374910701528,
+      "recall": 0.741447891805887,
+      "precision": 0.11837927092594945,
+      "f2": 0.36121230912332375
+    },
+    {
+      "model": "LightGBM",
+      "roc_auc": 0.6520947882970661,
+      "pr_auc": 0.16817004612460382,
+      "brier": 0.07929023318202312,
+      "threshold": 0.07394123061832376,
+      "flagged_share": 0.5209315616516645,
+      "recall": 0.7080350039777248,
+      "precision": 0.12205156335710368,
+      "f2": 0.3612012987012987
+    },
+    {
+      "model": "LACE-style baseline",
+      "roc_auc": 0.5626253907401965,
+      "pr_auc": 0.10553424264222575,
+      "brier": null,
+      "threshold": null,
+      "flagged_share": null,
+      "recall": null,
+      "precision": null,
+      "f2": null
+    },
+    {
+      "model": "Random guess",
+      "roc_auc": 0.5,
+      "pr_auc": 0.08979854264894985,
+      "brier": null,
+      "threshold": null,
+      "flagged_share": null,
+      "recall": null,
+      "precision": null,
+      "f2": null
+    }
+  ],
+  "risk_tiers": [
+    {
+      "tier": "Low",
+      "patients": 9796,
+      "readmit_rate": 0.06553695385871784,
+      "share_of_all_readmissions": 0.5107398568019093
+    },
+    {
+      "tier": "Medium",
+      "patients": 2808,
+      "readmit_rate": 0.12072649572649573,
+      "share_of_all_readmissions": 0.26968973747016706
+    },
+    {
+      "tier": "High",
+      "patients": 1394,
+      "readmit_rate": 0.19799139167862267,
+      "share_of_all_readmissions": 0.21957040572792363
+    }
+  ]
+}

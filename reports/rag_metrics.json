@@ -1,0 +1,31 @@
+{
+  "simulation_ablation": [
+    {
+      "model": "Clinical features only",
+      "val_roc_auc": 0.6390142210918128,
+      "val_pr_auc": 0.15940223371023965,
+      "test_roc_auc": 0.6520947882970661,
+      "test_pr_auc": 0.16817004612460382
+    },
+    {
+      "model": "+ simulated context",
+      "val_roc_auc": 0.6375199752588706,
+      "val_pr_auc": 0.16097874986266122,
+      "test_roc_auc": 0.6503904951204266,
+      "test_pr_auc": 0.16665144081492456
+    },
+    {
+      "model": "difference",
+      "val_roc_auc": -0.0014942458329422204,
+      "val_pr_auc": 0.0015765161524215754,
+      "test_roc_auc": -0.0017042931766395597,
+      "test_pr_auc": -0.0015186053096792607
+    }
+  ],
+  "retrieval_hit_at_1": 1.0,
+  "retrieval_hit_at_3": 1.0,
+  "explanation_backend": {
+    "template": 100
+  },
+  "share_with_invalid_citation": 0.0
+}
